@@ -1,0 +1,65 @@
+---
+# DRAFT — not published. Astro ignores `_`-prefixed content paths.
+# TODO: publish when ready (dedicated poster, real GitHub/live links, content polish).
+# To publish: move this file to src/content/projects/pokepredict.mdx
+title: PokéPredict
+date: "2026-06"
+featured: true
+summary: Serverless Pokémon card analytics platform for querying performance, portfolio stats, and predicted price trajectories.
+stack:
+  - TypeScript
+  - AWS Lambda
+  - DynamoDB
+  - API Gateway
+  - Python
+techStack:
+  sections:
+    - title: Backend & APIs
+      items:
+        - name: AWS Lambda
+          description: Serverless compute for card data queries, portfolio analytics, and prediction endpoints.
+        - name: Amazon API Gateway
+          description: Managed REST entry point that routes client requests to Lambda handlers.
+        - name: TypeScript
+          description: Typed service logic for API handlers, data models, and response contracts.
+        - name: Python
+          description: Supporting scripts and analytics pipelines for card performance and price modeling.
+    - title: Data & Storage
+      items:
+        - name: Amazon DynamoDB
+          description: NoSQL persistence for card metadata, portfolio state, and queryable analytics records.
+    - title: Architecture
+      items:
+        - name: Serverless AWS stack
+          description: Lambda, DynamoDB, and API Gateway compose a fully managed backend without long-lived servers.
+        - name: REST API design
+          description: Endpoints for card performance, portfolio analytics, and predicted price trajectories.
+highlights:
+  - Architected a serverless backend with AWS Lambda, DynamoDB, and API Gateway to store and query card data.
+  - Designed REST APIs for card performance, portfolio analytics, and predicted price trajectories.
+  - Built prediction-oriented analytics on a fully managed AWS stack without long-lived servers.
+poster: /demos/posters/pokecollect.webp
+links:
+  - label: GitHub
+    url: https://github.com/jpdavalos423
+---
+
+## Overview
+
+PokéPredict is a serverless Pokémon card analytics platform that stores card data and exposes APIs for performance metrics, portfolio analytics, and predicted price trajectories.
+
+## Problem
+
+Card traders need queryable performance history and forward-looking price signals without standing up and operating their own backend. PokéPredict puts that workload on a managed AWS stack.
+
+## What I Built
+
+I architected a serverless backend on AWS Lambda, DynamoDB, and API Gateway to ingest and query card data, then designed REST APIs for card performance, portfolio analytics, and predicted price trajectories. Python supports analytics and modeling work alongside TypeScript service handlers.
+
+## Technical Decisions
+
+A serverless AWS design keeps the backend elastic and ops-light: Lambda handles request compute, DynamoDB stores card and portfolio state, and API Gateway fronts a clean REST surface. That split lets analytics scale independently of any long-lived application server.
+
+## Impact
+
+PokéPredict delivers card performance and price-prediction APIs through a cloud-native architecture — focusing engineering effort on analytics and data modeling rather than server operations.
