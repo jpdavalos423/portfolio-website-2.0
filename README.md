@@ -51,7 +51,7 @@ src/
   pages/           Route files
 public/
   demos/           Poster images + preview media
-  resume.pdf
+  JP_Davalos_Resume.pdf
 ```
 
 ## Route Map
