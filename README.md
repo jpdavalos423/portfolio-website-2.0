@@ -1,6 +1,6 @@
 # JP Davalos Portfolio 2.0
 
-Personal portfolio site built with Astro, MDX content collections, and React islands for interactive project previews.
+Personal portfolio site built with Astro and MDX content collections.
 
 ## Stack
 
@@ -8,7 +8,6 @@ Personal portfolio site built with Astro, MDX content collections, and React isl
 - TypeScript
 - Tailwind CSS 4 (via Vite plugin)
 - MDX content collections
-- React 19 islands
 - Biome (lint/format)
 
 ## Local Setup
@@ -44,13 +43,13 @@ Dev server runs at `http://localhost:4321`.
 
 ```text
 src/
-  components/      UI components (cards, nav, sections, SEO, islands)
+  components/      UI components (cards, nav, sections, SEO)
   content/         MDX entries for projects and experience
   layouts/         Shared page layout
   lib/             Collection schemas, sorting, image helpers
   pages/           Route files
 public/
-  demos/           Poster images + preview media
+  demos/           Poster images
   JP_Davalos_Resume.pdf
 ```
 
@@ -83,8 +82,6 @@ Each file in `src/content/projects/*.mdx` must include:
 | `highlights` | `string[]` | Up to 3 items |
 | `poster` | `string` | Path in `public/` (e.g. `/demos/posters/foo.webp`) |
 | `links` | `{ label, url }[]` | At least 1 valid URL |
-| `demoWebm` | `string` | Optional, used for interactive hover preview |
-| `demoMp4` | `string` | Optional, used as hover preview fallback |
 
 ### `experience` collection
 

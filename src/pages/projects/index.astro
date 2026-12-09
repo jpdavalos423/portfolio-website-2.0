@@ -22,7 +22,7 @@ const schema = Astro.site
 
 <BaseLayout
   title="Projects | JP Davalos"
-  description="Software projects by JP Davalos with interactive hover previews on the projects index."
+  description="Software projects by JP Davalos, with the stack and highlights for each one."
   schema={schema}
 >
   <section class="space-y-3" aria-labelledby="projects-page-heading">
@@ -30,7 +30,7 @@ const schema = Astro.site
       Projects
     </h1>
     <p class="max-w-2xl text-base leading-7 text-[var(--muted)]">
-      A collection of software projects with interactive hover previews on supported cards.
+      A collection of software projects, with the stack and highlights for each one.
     </p>
   </section>
 
@@ -40,7 +40,7 @@ const schema = Astro.site
     </div>
 
     <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
-      {projects.map((project) => <ProjectCard project={project} interactive={true} />)}
+      {projects.map((project) => <ProjectCard project={project} />)}
     </div>
   </section>
 </BaseLayout>

@@ -44,8 +44,6 @@ export const projectsCollection = defineCollection({
     highlights: z.array(z.string().min(1)).max(3),
     poster: z.string().min(1),
     links: z.array(linkSchema).min(1),
-    demoWebm: z.string().min(1).optional(),
-    demoMp4: z.string().min(1).optional(),
   }),
 });
 
