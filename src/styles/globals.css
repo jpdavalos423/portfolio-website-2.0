@@ -78,15 +78,15 @@ body {
 }
 
 /* Readability defaults for long-form detail pages */
-:where(.project-detail-body, .experience-detail-body) {
+:where(.project-detail-body) {
   max-inline-size: 72ch;
 }
 
-:where(.project-detail-body, .experience-detail-body) :where(h1, h2, h3, h4) {
+:where(.project-detail-body) :where(h1, h2, h3, h4) {
   text-wrap: balance;
 }
 
-:where(.project-detail-body, .experience-detail-body) :where(p, li) {
+:where(.project-detail-body) :where(p, li) {
   max-inline-size: 68ch;
   text-wrap: pretty;
 }

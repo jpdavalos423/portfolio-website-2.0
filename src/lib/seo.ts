@@ -112,7 +112,7 @@ export const createExperienceCollectionSchema = (
     itemListElement: experience.map((entry, index) => ({
       '@type': 'ListItem',
       position: index + 1,
-      url: absoluteUrl(`/experience/${entry.slug}`, site),
+      url: absoluteUrl(`/experience#${entry.slug}`, site),
       item: {
         '@type': 'Role',
         roleName: entry.data.role,
@@ -121,33 +121,3 @@ export const createExperienceCollectionSchema = (
     })),
   },
 });
-
-export const createExperienceSchema = (
-  site: URL,
-  experience: CollectionEntry<'experience'>,
-): SchemaObject => {
-  const description =
-    experience.data.highlights[0] ??
-    `${experience.data.role} at ${experience.data.org}.`;
-
-  return {
-    '@context': SCHEMA_CONTEXT,
-    '@type': 'Role',
-    roleName: experience.data.role,
-    description,
-    startDate: toExperienceIsoDate(experience.data.start),
-    ...(experience.data.end
-      ? { endDate: toExperienceIsoDate(experience.data.end) }
-      : {}),
-    mainEntityOfPage: absoluteUrl(`/experience/${experience.slug}`, site),
-    worksFor: {
-      '@type': 'Organization',
-      name: experience.data.org,
-    },
-    actor: {
-      '@type': 'Person',
-      name: PERSON_NAME,
-    },
-    skills: experience.data.stack,
-  };
-};

@@ -1,6 +1,10 @@
 ---
 role: Software Development Engineer Intern
 org: Amazon Web Services (AWS)
+shortOrg: Amazon Web Services
+takeaway: Built a tool that turns load balancer logs into interactive graphs.
+location: Seattle, WA
+logo: aws
 type: industry
 start: "2026-09"
 end: "2026-12"
@@ -15,9 +19,10 @@ stack:
   - CloudWatch
   - Java
 highlights:
-  - Built a full-stack TypeScript web app (React, Express) that turns CloudWatch Logs Insights queries into interactive graphs, letting engineers debug load balancer issues from one page instead of raw log queries.
-  - Cut graph load time on the busiest load balancers from about 50 seconds to under 3 seconds by loading the newest events first and caching log query results incrementally.
-  - Deployed the service with CDK on ECS Fargate behind an Application Load Balancer with OIDC single sign-on, backed by 1,000+ unit tests at 99% coverage.
+  - Built it full-stack in TypeScript (React, Express), turning CloudWatch Logs Insights queries into interactive graphs.
+  - Cut graph load on the busiest load balancers from about 50 s to under 3 s by loading the newest events first and caching query results.
+  - Deployed it with CDK on ECS Fargate behind an ALB with OIDC sign-on, backed by 1,000+ unit tests.
+  - Designed a DynamoDB history table in a Java service to trace which resources a server held at any past time.
 ---
 
 Software Development Engineer Intern at Amazon Web Services in Seattle. Built a full-stack TypeScript web app (React, Express) that turns CloudWatch Logs Insights queries into interactive graphs, so engineers can debug load balancer issues from one page instead of writing raw log queries. On the busiest load balancers, loading the newest events first and caching log query results incrementally cut graph load time from about 50 seconds to under 3 seconds. Deployed the service with CDK on ECS Fargate behind an Application Load Balancer with OIDC single sign-on, backed by more than 1,000 unit tests at 99% coverage. Also designed and implemented a DynamoDB history table in a Java backend service, so engineers can trace which resources a server held at any past time.

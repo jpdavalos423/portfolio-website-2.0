@@ -3,7 +3,6 @@ import type { APIRoute } from 'astro';
 
 const toProjectIsoDate = (value: string) =>
   value.length === 7 ? `${value}-01` : value;
-const toExperienceIsoDate = (value: string) => `${value}-01`;
 const toCanonicalPath = (path: string) =>
   path === '/' ? path : `${path.replace(/\/+$/, '')}/`;
 
@@ -27,20 +26,13 @@ export const GET: APIRoute = async ({ site }) => {
     });
   }
 
-  const [projects, experience] = await Promise.all([
-    getCollection('projects'),
-    getCollection('experience'),
-  ]);
+  const projects = await getCollection('projects');
 
   const staticEntries: SitemapEntry[] = [
     { path: '/' },
     { path: '/contact' },
     { path: '/projects' },
     { path: '/experience' },
-    { path: '/experience/all' },
-    { path: '/experience/industry' },
-    { path: '/experience/research' },
-    { path: '/experience/leadership' },
   ];
 
   const projectEntries: SitemapEntry[] = projects.map((project) => ({
@@ -48,18 +40,7 @@ export const GET: APIRoute = async ({ site }) => {
     lastmod: toProjectIsoDate(project.data.date),
   }));
 
-  const experienceEntries: SitemapEntry[] = experience.map((entry) => ({
-    path: `/experience/${entry.slug}`,
-    lastmod: entry.data.end
-      ? toExperienceIsoDate(entry.data.end)
-      : toExperienceIsoDate(entry.data.start),
-  }));
-
-  const allEntries = [
-    ...staticEntries,
-    ...projectEntries,
-    ...experienceEntries,
-  ];
+  const allEntries = [...staticEntries, ...projectEntries];
 
   const urls = allEntries
     .map((entry) => {

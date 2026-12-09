@@ -1,9 +1,9 @@
 ---
-import { getCollection } from 'astro:content';
-import ExperienceCard from '../../components/cards/ExperienceCard.astro';
-import ExperienceSubnav from '../../components/nav/ExperienceSubnav.astro';
+import { getCollection, getEntry } from 'astro:content';
+import TechStackPills from '../../components/content/TechStackPills.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { compareExperienceStartDesc } from '../../lib/collections';
+import { formatMonth } from '../../lib/dates';
 import {
   createBreadcrumbSchema,
   createExperienceCollectionSchema,
@@ -12,11 +12,35 @@ import {
 const experiences = (await getCollection('experience')).sort(
   compareExperienceStartDesc,
 );
-const featured = experiences.filter((entry) => entry.data.featured);
-const featuredSlugs = new Set(featured.map((entry) => entry.slug));
-const recent = experiences
-  .filter((entry) => !featuredSlugs.has(entry.slug))
-  .slice(0, 3);
+const main = experiences.filter((entry) => entry.data.featured);
+const minor = experiences.filter((entry) => !entry.data.featured);
+
+const logos = import.meta.glob<string>('../../assets/logos/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+const logoSvg = (name?: string) =>
+  name ? logos[`../../assets/logos/${name}.svg`] : undefined;
+
+const projects = new Map(
+  await Promise.all(
+    main
+      .map((entry) => entry.data.project)
+      .filter((slug): slug is string => Boolean(slug))
+      .map(async (slug) => [slug, await getEntry('projects', slug)] as const),
+  ),
+);
+
+const period = (data: { start: string; end?: string; present?: boolean }) =>
+  `${formatMonth(data.start)} – ${data.present ? 'Present' : formatMonth(data.end ?? '')}`;
+
+// Hyphenated words and ranges stay on one line, so nothing wraps mid-word on small phones.
+const parts = (text: string) =>
+  text
+    .split(/(\S+[-–]\S+)/)
+    .map((part, index) => ({ text: part, nowrap: index % 2 === 1 }));
+
 const schema = Astro.site
   ? [
       createExperienceCollectionSchema(
@@ -39,29 +63,426 @@ const schema = Astro.site
   description="Industry, research, and leadership experience."
   schema={schema}
 >
-  <div class="space-y-8">
-    <header>
-      <h1 class="text-5xl font-semibold tracking-tight sm:text-6xl">Experience</h1>
-    </header>
+  <h1 class="text-5xl font-semibold tracking-tight sm:text-6xl">Experience</h1>
 
-    <ExperienceSubnav />
-
-    <section class="space-y-5" aria-labelledby="experience-featured-heading">
-      <h2 id="experience-featured-heading" class="text-2xl font-semibold tracking-tight">
-        Selected experience
-      </h2>
-      <div class="grid grid-cols-1 gap-6">
-        {featured.map((entry) => <ExperienceCard experience={entry} />)}
-      </div>
-    </section>
-
-    <section class="space-y-5" aria-labelledby="experience-recent-heading">
-      <h2 id="experience-recent-heading" class="text-2xl font-semibold tracking-tight">
-        Additional recent roles
-      </h2>
-      <div class="grid grid-cols-1 gap-6">
-        {recent.map((entry) => <ExperienceCard experience={entry} />)}
-      </div>
-    </section>
+  <div class="xp-tl">
+    {main.map((entry) => {
+      const project = entry.data.project ? projects.get(entry.data.project) : undefined;
+      const svg = logoSvg(entry.data.logo);
+      return (
+        <article class="xp-entry" id={entry.slug}>
+          <p class="xp-when">
+            <span>{period(entry.data)}</span>
+            {entry.data.location && (
+              <>
+                <span class="xp-sep" aria-hidden="true">·</span>
+                <span class="xp-place">{entry.data.location}</span>
+              </>
+            )}
+          </p>
+          <div class="xp-body">
+            <details>
+              <summary>
+                <span class="xp-head">
+                  {svg && (
+                    <span
+                      class:list={['xp-logo', entry.data.logo === 'localarena-mono' && 'xp-logo-wide']}
+                      aria-hidden="true"
+                      set:html={svg}
+                    />
+                  )}
+                  <span class="xp-ttl">
+                    <h2 class="xp-role">{entry.data.role}</h2>
+                    <span class="xp-org">{entry.data.shortOrg ?? entry.data.org}</span>
+                  </span>
+                  <span class="xp-ctl" aria-hidden="true"><i class="xp-chev"></i></span>
+                </span>
+                <span class="xp-takeaway">{entry.data.takeaway}</span>
+              </summary>
+              <div class="xp-drawer">
+                <ul class="dot-list xp-bullets" aria-label="Highlights">
+                  {entry.data.highlights.map((highlight) => (
+                    <li>
+                      <span>
+                        {parts(highlight).map((part) =>
+                          part.nowrap ? <span class="xp-nw">{part.text}</span> : part.text,
+                        )}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <div class="xp-pills">
+                  <TechStackPills items={entry.data.stack} />
+                </div>
+              </div>
+            </details>
+            {project && (
+              <a class="xp-project" href={`/projects/${project.slug}`}>
+                <img
+                  src={project.data.poster.replace(/\.webp$/, '-640.webp')}
+                  width="88"
+                  height="55"
+                  loading="lazy"
+                  decoding="async"
+                  alt=""
+                />
+                <span>
+                  <b>{project.data.title}</b>
+                  <span class="xp-project-cta">The tool from this research →</span>
+                </span>
+              </a>
+            )}
+          </div>
+        </article>
+      );
+    })}
   </div>
+
+  <section class="xp-minor" aria-labelledby="experience-minor-heading">
+    <h2 id="experience-minor-heading" class="text-xl font-semibold tracking-tight">
+      Leadership, teaching and earlier roles
+    </h2>
+    <ul>
+      {minor.map((entry) => (
+        <li id={entry.slug}>
+          <h3>
+            {entry.data.role} <span>@ {entry.data.shortOrg ?? entry.data.org}</span>
+          </h3>
+          <p class="xp-mwhen">{period(entry.data)}</p>
+          <p class="xp-mdesc">
+            {parts(entry.data.takeaway).map((part) =>
+              part.nowrap ? <span class="xp-nw">{part.text}</span> : part.text,
+            )}
+          </p>
+        </li>
+      ))}
+    </ul>
+  </section>
 </BaseLayout>
+
+<style>
+  .xp-tl {
+    margin-top: 2rem;
+  }
+
+  .xp-entry {
+    position: relative;
+    padding: 0 0 2.5rem 1.5rem;
+    border-left: 1px solid var(--border-2);
+  }
+
+  .xp-entry:last-child {
+    padding-bottom: 0.5rem;
+  }
+
+  .xp-entry::before {
+    content: "";
+    position: absolute;
+    left: -5px;
+    top: 5px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--bg);
+    box-shadow: inset 0 0 0 2px var(--accent);
+  }
+
+  .xp-when {
+    font-size: 0.84375rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .xp-sep {
+    padding-inline: 0.375rem;
+  }
+
+  summary {
+    display: block;
+    list-style: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 10px;
+  }
+
+  .xp-head {
+    display: flex;
+    gap: 0.875rem;
+    align-items: flex-start;
+    margin-top: 0.375rem;
+  }
+
+  .xp-logo {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    box-shadow: inset 0 0 0 1px var(--border-card);
+    color: var(--text-soft);
+  }
+
+  .xp-logo :global(svg) {
+    width: 22px;
+    height: 22px;
+  }
+
+  .xp-logo-wide :global(svg) {
+    width: 30px;
+    height: 30px;
+  }
+
+  .xp-ttl {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .xp-role {
+    font-size: 1.1875rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+
+  .xp-org {
+    display: block;
+    margin-top: 2px;
+    color: var(--text-soft);
+    font-size: 0.9375rem;
+  }
+
+  .xp-ctl {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin-top: 2px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px var(--border-2);
+    color: var(--text-soft);
+  }
+
+  summary:active .xp-ctl {
+    background: var(--surface-2);
+  }
+
+  details[open] > summary .xp-ctl {
+    color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent);
+  }
+
+  .xp-chev {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.15s;
+  }
+
+  details[open] > summary .xp-chev {
+    transform: translateY(2px) rotate(-135deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .xp-chev {
+      transition: none;
+    }
+  }
+
+  .xp-takeaway {
+    display: block;
+    max-width: 38.75rem;
+    margin-top: 0.75rem;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--text);
+    text-wrap: pretty;
+  }
+
+  .xp-bullets {
+    margin-top: 0.875rem;
+    color: var(--muted);
+    font-size: 0.90625rem;
+    line-height: 1.6;
+  }
+
+  .xp-pills {
+    margin-top: 0.875rem;
+  }
+
+  .xp-nw {
+    white-space: nowrap;
+  }
+
+  .xp-project {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    max-width: 26.25rem;
+    min-height: 60px;
+    margin-top: 1rem;
+    padding: 0.5rem 0.875rem 0.5rem 0.5rem;
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--border-card);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .xp-project:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  .xp-project img {
+    flex: none;
+    width: 88px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+  .xp-project b {
+    display: block;
+    font-size: 0.90625rem;
+    font-weight: 600;
+  }
+
+  .xp-project-cta {
+    display: block;
+    font-size: 0.875rem;
+    color: var(--accent);
+  }
+
+  .xp-minor {
+    margin-top: 2.5rem;
+  }
+
+  .xp-minor ul {
+    margin-top: 0.75rem;
+    border-top: 1px solid var(--border-card);
+  }
+
+  .xp-minor li {
+    padding: 0.875rem 0;
+    border-bottom: 1px solid var(--border-card);
+  }
+
+  .xp-minor h3 {
+    font-size: 0.96875rem;
+    font-weight: 600;
+  }
+
+  .xp-minor h3 span {
+    font-weight: 400;
+    color: var(--text-soft);
+    white-space: nowrap;
+  }
+
+  .xp-mwhen {
+    margin-top: 2px;
+    font-size: 0.84375rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .xp-mdesc {
+    margin-top: 2px;
+    font-size: 0.90625rem;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 1024px) {
+    .xp-tl {
+      margin-top: 2.5rem;
+    }
+
+    .xp-entry {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 0 36px;
+      padding: 0 0 3rem;
+      border-left: 0;
+    }
+
+    .xp-entry::before {
+      left: 207px;
+      top: 7px;
+    }
+
+    .xp-body {
+      margin-left: -5px;
+      padding-left: 28px;
+      padding-bottom: 4px;
+      border-left: 1px solid var(--border-2);
+    }
+
+    .xp-entry:not(:last-child) .xp-body {
+      margin-bottom: -3rem;
+      padding-bottom: calc(3rem + 4px);
+    }
+
+    .xp-when {
+      padding-top: 3px;
+      text-align: right;
+    }
+
+    .xp-sep {
+      display: none;
+    }
+
+    .xp-place {
+      display: block;
+    }
+
+    .xp-head {
+      margin-top: 0;
+    }
+
+    .xp-role {
+      font-size: 1.25rem;
+    }
+
+    .xp-takeaway {
+      font-size: 1.125rem;
+    }
+
+    .xp-minor {
+      margin-top: 1.5rem;
+    }
+
+    .xp-minor li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 170px 360px;
+      gap: 24px;
+      align-items: baseline;
+    }
+
+    .xp-mwhen,
+    .xp-mdesc {
+      margin: 0;
+    }
+
+    .xp-mwhen {
+      text-align: right;
+    }
+  }
+</style>

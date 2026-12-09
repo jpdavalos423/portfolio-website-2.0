@@ -53,6 +53,25 @@ export const experienceCollection = defineCollection({
     .object({
       role: z.string().min(1),
       org: z.string().min(1),
+      shortOrg: z.string().min(1).optional(),
+      takeaway: z
+        .string()
+        .min(1)
+        .refine(
+          (value) => !value.includes('\n'),
+          'takeaway must be a single line',
+        ),
+      location: z.string().min(1).optional(),
+      logo: z
+        .enum([
+          'aws',
+          'general-atomics',
+          'localarena-mono',
+          'triton-se',
+          'ucsd-trident',
+        ])
+        .optional(),
+      project: z.string().min(1).optional(),
       type: z.enum(['industry', 'research', 'leadership']),
       start: z
         .string()
