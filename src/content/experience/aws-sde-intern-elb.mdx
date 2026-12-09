@@ -1,18 +1,23 @@
 ---
-role: Incoming Software Development Engineer Intern
+role: Software Development Engineer Intern
 org: Amazon Web Services (AWS)
 type: industry
 start: "2026-09"
 end: "2026-12"
 featured: true
 stack:
-  - AWS
-  - Elastic Load Balancing
-  - Distributed Systems
-  - Cloud Infrastructure
+  - TypeScript
+  - React
+  - Express
+  - AWS CDK
+  - ECS Fargate
+  - DynamoDB
+  - CloudWatch
+  - Java
 highlights:
-  - Incoming Software Development Engineer Intern on the Elastic Load Balancing team in Seattle.
-  - Joining AWS for Fall 2026 to work on cloud load-balancing infrastructure at scale.
+  - Built a full-stack TypeScript web app (React, Express) that turns CloudWatch workflow logs into interactive graphs, letting engineers trace a load balancer's provisioning history from one page instead of raw log queries.
+  - Cut graph load time on the busiest load balancers from about 50 seconds to under 3 seconds by loading the newest events first and caching log query results incrementally.
+  - Deployed the service with CDK on ECS Fargate behind an Application Load Balancer with OIDC single sign-on, backed by 1,000+ unit tests at 99% coverage.
 ---
 
-Incoming Software Development Engineer Intern at Amazon Web Services for Fall 2026, joining the Elastic Load Balancing team in Seattle. Elastic Load Balancing distributes application traffic across targets to improve availability and fault tolerance for AWS customers — a core networking service in the AWS cloud stack.
+Software Development Engineer Intern at Amazon Web Services in Seattle. Built a full-stack TypeScript web app (React, Express) that turns CloudWatch workflow logs into interactive graphs, so engineers can trace a load balancer's provisioning history from one page instead of writing raw log queries. On the busiest load balancers, loading the newest events first and caching log query results incrementally cut graph load time from about 50 seconds to under 3 seconds. Deployed the service with CDK on ECS Fargate behind an Application Load Balancer with OIDC single sign-on, backed by more than 1,000 unit tests at 99% coverage. Also designed and implemented a DynamoDB history table in a Java provisioning service that records each node's IP addresses and health checks, so engineers can trace a past IP back to its node.
