@@ -1,5 +1,4 @@
 const POSTER_DIMENSIONS: Record<string, { width: number; height: number }> = {
-  '/demos/posters/dsa-visualizer.webp': { width: 1896, height: 1185 },
   '/demos/posters/now-playing-display.webp': { width: 1645, height: 921 },
   '/demos/posters/pokecollect.webp': { width: 3046, height: 1526 },
   '/demos/posters/portfolio-website-v1.webp': { width: 2870, height: 1338 },
