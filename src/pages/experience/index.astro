@@ -40,35 +40,25 @@ const schema = Astro.site
   schema={schema}
 >
   <div class="space-y-8">
-    <header class="space-y-3">
+    <header>
       <h1 class="text-5xl font-semibold tracking-tight sm:text-6xl">Experience</h1>
-      <p class="max-w-2xl text-base leading-7 text-[var(--muted)]">
-        A curated view of featured roles plus recent experience. Use the route tabs to browse all entries or filter
-        by category.
-      </p>
     </header>
 
     <ExperienceSubnav />
 
     <section class="space-y-5" aria-labelledby="experience-featured-heading">
-      <div class="space-y-2">
-        <p class="text-sm text-[var(--muted)]">Featured</p>
-        <h2 id="experience-featured-heading" class="text-2xl font-semibold tracking-tight">
-          Selected experience
-        </h2>
-      </div>
+      <h2 id="experience-featured-heading" class="text-2xl font-semibold tracking-tight">
+        Selected experience
+      </h2>
       <div class="grid grid-cols-1 gap-6">
         {featured.map((entry) => <ExperienceCard experience={entry} />)}
       </div>
     </section>
 
     <section class="space-y-5" aria-labelledby="experience-recent-heading">
-      <div class="space-y-2">
-        <p class="text-sm text-[var(--muted)]">Recent</p>
-        <h2 id="experience-recent-heading" class="text-2xl font-semibold tracking-tight">
-          Additional recent roles
-        </h2>
-      </div>
+      <h2 id="experience-recent-heading" class="text-2xl font-semibold tracking-tight">
+        Additional recent roles
+      </h2>
       <div class="grid grid-cols-1 gap-6">
         {recent.map((entry) => <ExperienceCard experience={entry} />)}
       </div>
