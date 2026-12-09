@@ -1,11 +1,79 @@
 ---
-import ContactSection from '../components/home/ContactSection.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const command = 'contact';
+const email = 'davjuanpablo423@gmail.com';
+
+// Phones show a short handle so no address wraps.
+const routes = [
+  { label: 'github', url: 'https://github.com/jpdavalos423', full: 'github.com/jpdavalos423', short: '@jpdavalos423' },
+  { label: 'linkedin', url: 'https://www.linkedin.com/in/jpdavalos/', full: 'linkedin.com/in/jpdavalos', short: 'in/jpdavalos' },
+  { label: 'resume', url: '/JP_Davalos_Resume.pdf', full: 'JP_Davalos_Resume.pdf', short: 'resume.pdf' },
+];
+
+const isExternal = (url: string) => /^https?:\/\//.test(url);
+const focus = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]';
 ---
 
 <BaseLayout
   title="Contact | JP Davalos"
   description="Contact JP Davalos for software engineering internships, full-time opportunities, and collaboration."
 >
-  <ContactSection />
+  <section aria-labelledby="contact-heading">
+    <div class="term overflow-hidden rounded-2xl border border-white/15 bg-[#0d1017] font-mono text-sm leading-[1.7] lg:text-base">
+      <div class="flex gap-[7px] border-b border-[var(--border)] px-3.5 py-3" aria-hidden="true">
+        <i class="size-2.5 rounded-full bg-[#3a4252]"></i>
+        <i class="size-2.5 rounded-full bg-[#3a4252]"></i>
+        <i class="size-2.5 rounded-full bg-[#3a4252]"></i>
+      </div>
+
+      <div class="grid gap-0.5 px-[18px] pt-[18px] pb-[22px] lg:px-9 lg:pt-[30px] lg:pb-[34px]">
+        <p class="whitespace-nowrap" aria-hidden="true">
+          <span class="text-[var(--muted)]">~ $ </span><span class="cw" style={`--n:${command.length}`}
+            ><span class="cmd">{command}</span><span class="caret"></span></span
+          >
+        </p>
+
+        <h1
+          id="contact-heading"
+          class="name mt-1.5 mb-2.5 font-sans text-3xl font-semibold leading-[1.1] tracking-tight lg:mt-2.5 lg:mb-[18px] lg:text-[3.5rem]"
+        >
+          Let&apos;s build something useful.
+        </h1>
+
+        <div class="rise whitespace-nowrap">
+          <a
+            href={`mailto:${email}`}
+            class={`grid min-h-11 items-center text-[var(--accent)] sm:min-h-[52px] sm:grid-cols-[84px_1fr_auto] sm:gap-3 sm:border-y sm:border-[var(--border-2)] lg:min-h-[60px] lg:grid-cols-[140px_1fr_auto] ${focus}`}
+          >
+            <span class="hidden text-[var(--muted)] sm:inline">email</span>
+            <span>{email}</span>
+            <span class="hidden sm:inline" aria-hidden="true">→</span>
+          </a>
+
+          <ul class="mt-1.5 border-t border-[var(--border-2)] sm:mt-0 sm:border-t-0">
+            {routes.map((route) => (
+              <li class="border-b border-[var(--border-2)]">
+                <a
+                  href={route.url}
+                  target={isExternal(route.url) ? '_blank' : undefined}
+                  rel={isExternal(route.url) ? 'noreferrer' : undefined}
+                  class={`grid min-h-[52px] grid-cols-[9ch_1fr_auto] items-center gap-3 sm:grid-cols-[84px_1fr_auto] lg:min-h-[60px] lg:grid-cols-[140px_1fr_auto] ${focus}`}
+                >
+                  <span class="text-[var(--muted)]">{route.label}</span>
+                  <span class="sm:hidden">{route.short}</span>
+                  <span class="hidden sm:inline">{route.full}</span>
+                  <span class="text-[var(--accent)]" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <p class="prompt-end mt-3.5 whitespace-nowrap text-[var(--muted)]" aria-hidden="true">
+          ~ $ <span class="cur"></span>
+        </p>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
