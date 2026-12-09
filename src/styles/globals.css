@@ -5,6 +5,10 @@
   --bg: #0b0d10;
   --surface: #141821;
   --border: rgb(255 255 255 / 0.06);
+  --surface-2: #1b202b;
+  --border-card: rgb(255 255 255 / 0.1);
+  --border-2: rgb(255 255 255 / 0.14);
+  --text-soft: #c9d1dc;
   --text: #edf1f7;
   --muted: #9aa4b2;
   --accent: #59b3ff;
@@ -127,6 +131,57 @@ a:not([class]) {
 
 :target {
   scroll-margin-top: 6rem;
+}
+
+/* Highlight lists: the dot sits on the first line and wrapped lines hang under the text. */
+.dot-list {
+  display: grid;
+  gap: 0.625rem;
+  list-style: none;
+}
+
+.dot-list > li {
+  display: grid;
+  grid-template-columns: 6px minmax(0, 1fr);
+  column-gap: 0.75rem;
+}
+
+.dot-list > li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-top: 0.55em;
+  border-radius: 9999px;
+  background: var(--accent);
+}
+
+@supports (margin-top: 1lh) {
+  .dot-list > li::before {
+    margin-top: calc((1lh - 6px) / 2);
+  }
+}
+
+/* Posters sit in a dark window frame, so light and dark screenshots read the same. */
+.poster-frame {
+  position: relative;
+  border: 1px solid var(--border-2);
+  border-radius: 0.75rem;
+  background: #0d1017;
+  padding: 1.625rem 0.625rem 0.625rem;
+}
+
+.poster-frame::before {
+  content: "";
+  position: absolute;
+  top: 0.625rem;
+  left: 0.75rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #3a4252;
+  box-shadow:
+    14px 0 0 #3a4252,
+    28px 0 0 #3a4252;
 }
 
 ::selection {

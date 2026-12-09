@@ -4,6 +4,7 @@ import LinkRow from '../../components/content/LinkRow.astro';
 import TechStackDetails from '../../components/content/TechStackDetails.astro';
 import TechStackPills from '../../components/content/TechStackPills.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatMonth } from '../../lib/dates';
 import { createBreadcrumbSchema, createProjectSchema } from '../../lib/seo';
 
 interface Props {
@@ -58,15 +59,15 @@ const schema = Astro.site
   <div class="space-y-8">
     <a
       href="/projects"
-      class="inline-flex items-center gap-2 text-sm text-[var(--muted)] transition-colors hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
+      class="inline-flex items-center gap-2 py-0.5 text-sm text-[var(--muted)] transition-colors hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
     >
       <span aria-hidden="true">←</span>
       <span>Back to Projects</span>
     </a>
 
-    <header class="space-y-5 rounded-2xl bg-[var(--surface)] p-5 sm:p-6">
+    <header class="space-y-5 rounded-[1.125rem] border border-[var(--border-card)] bg-[var(--surface)] p-5 sm:p-6">
       <div class="space-y-2">
-        <p class="text-sm text-[var(--muted)]">{project.data.date}</p>
+        <p class="text-sm text-[var(--muted)]">{formatMonth(project.data.date)}</p>
         <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">
           {project.data.title}
         </h1>
@@ -76,7 +77,7 @@ const schema = Astro.site
       <LinkRow links={project.data.links} />
       <TechStackPills items={project.data.stack} />
 
-      <div class="space-y-4">
+      <div class="poster-frame">
         <figure class="overflow-hidden rounded-xl bg-black/30">
           <img
             src={project.data.poster}

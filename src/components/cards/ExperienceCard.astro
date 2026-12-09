@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { formatPeriod } from '../../lib/dates';
 import TechStackPills from '../content/TechStackPills.astro';
 
 interface Props {
@@ -9,15 +10,14 @@ interface Props {
 const { experience } = Astro.props;
 
 const href = `/experience/${experience.slug}`;
-const endLabel = experience.data.present ? 'Present' : experience.data.end;
-const period = `${experience.data.start} - ${endLabel}`;
+const period = formatPeriod(experience.data);
 const highlights = experience.data.highlights.slice(0, 3);
 const typeLabel =
   experience.data.type === 'industry' ? 'professional' : experience.data.type;
 ---
 
 <article
-  class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 transition-all duration-150 ease-out motion-safe:hover:-translate-y-1 hover:border-white/15 focus-within:border-white/15 sm:p-6 lg:p-7"
+  class="rounded-[1.125rem] border border-[var(--border-card)] bg-[var(--surface)] p-4 transition-all duration-150 ease-out motion-safe:hover:-translate-y-1 hover:border-white/20 focus-within:border-white/20 sm:p-6"
 >
   <a
     href={href}
@@ -39,12 +39,9 @@ const typeLabel =
 
     {
       highlights.length > 0 && (
-        <ul class="space-y-2 text-sm text-[var(--muted)] sm:space-y-3 sm:text-base sm:leading-7" aria-label="Experience highlights">
+        <ul class="dot-list text-sm leading-[1.6] text-[var(--muted)] sm:text-[0.9375rem]" aria-label="Experience highlights">
           {highlights.map((highlight) => (
-            <li class="flex items-center gap-2">
-              <span class="mt-1.5 h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
-              <span>{highlight}</span>
-            </li>
+            <li>{highlight}</li>
           ))}
         </ul>
       )

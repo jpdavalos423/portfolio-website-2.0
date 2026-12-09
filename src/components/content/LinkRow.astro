@@ -22,7 +22,7 @@ const isExternal = (url: string) => /^https?:\/\//.test(url);
             href={link.url}
             target={isExternal(link.url) ? '_blank' : undefined}
             rel={isExternal(link.url) ? 'noreferrer' : undefined}
-            class="text-[var(--accent)] transition-colors hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
+            class="inline-block py-0.5 text-[var(--accent)] transition-colors hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
           >
             {link.label}
           </a>

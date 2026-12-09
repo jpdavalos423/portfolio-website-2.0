@@ -3,6 +3,7 @@ import { type CollectionEntry, getCollection } from 'astro:content';
 import LinkRow from '../../components/content/LinkRow.astro';
 import TechStackPills from '../../components/content/TechStackPills.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatPeriod } from '../../lib/dates';
 import { createBreadcrumbSchema, createExperienceSchema } from '../../lib/seo';
 
 interface Props {
@@ -22,6 +23,7 @@ const { experience } = Astro.props;
 const { Content } = await experience.render();
 const endLabel = experience.data.present ? 'Present' : experience.data.end;
 const period = `${experience.data.start} - ${endLabel}`;
+const periodLabel = formatPeriod(experience.data);
 const typeLabel =
   experience.data.type === 'industry' ? 'professional' : experience.data.type;
 
@@ -46,20 +48,20 @@ const schema = Astro.site
   <div class="space-y-8">
     <a
       href="/experience"
-      class="inline-flex items-center gap-2 text-sm text-[var(--muted)] transition-colors hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
+      class="inline-flex items-center gap-2 py-0.5 text-sm text-[var(--muted)] transition-colors hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
     >
       <span aria-hidden="true">←</span>
       <span>Back to Experience</span>
     </a>
 
-    <header class="space-y-5 rounded-2xl bg-[var(--surface)] p-5 sm:p-6">
+    <header class="space-y-5 rounded-[1.125rem] border border-[var(--border-card)] bg-[var(--surface)] p-5 sm:p-6">
       <div class="space-y-2">
         <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
           <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">{experience.data.role}</h1>
           <span class="text-base text-[var(--muted)]">@ {experience.data.org}</span>
         </div>
         <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[var(--muted)]">
-          <span>{period}</span>
+          <span>{periodLabel}</span>
           <span class="uppercase tracking-wide text-[var(--accent)]">{typeLabel}</span>
         </div>
       </div>
