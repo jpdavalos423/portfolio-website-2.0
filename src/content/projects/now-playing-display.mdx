@@ -23,8 +23,6 @@ techStack:
           description: Markup for the cover, track details and playback buttons.
         - name: Plain CSS
           description: A reset and one stylesheet for the dark display card.
-        - name: Testing Library + Jest
-          description: Come with Create React App, but the client has no tests yet.
     - title: Backend
       items:
         - name: Node.js
@@ -53,8 +51,6 @@ techStack:
           description: One GET route per field, such as /current-track and /current-artist.
         - name: Polling update loop
           description: The client asks the server for new track data every 3 seconds.
-        - name: Environment-based configuration
-          description: Spotify credentials are read from environment variables.
 highlights:
   - Shows the current song, artist, album and cover art from the Spotify Web API, updated every 3 seconds.
   - Signs in with Spotify once, then refreshes the access token on a timer so the screen keeps working.

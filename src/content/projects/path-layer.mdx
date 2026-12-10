@@ -30,8 +30,6 @@ techStack:
       items:
         - name: Client-side BFS + Dijkstra
           description: BFS finds the fewest-hop path and Dijkstra the lowest-cost path, both in the browser.
-        - name: Zod
-          description: Not used yet. A tsx script validates the dataset instead.
         - name: Deterministic synthetic dataset
           description: A seeded script writes public/data/network.json, so every build has the same network.
     - title: Quality & Testing
@@ -40,8 +38,6 @@ techStack:
           description: Unit and integration tests for BFS, Dijkstra, scoring, ranking and the engine.
         - name: Playwright
           description: End-to-end tests in Chromium, with a tagged smoke test.
-        - name: Testing Library
-          description: Adds jest-dom matchers to Vitest, but no component tests use it yet.
         - name: ESLint
           description: Lints the app with Next's ESLint config.
     - title: Tooling & Delivery
