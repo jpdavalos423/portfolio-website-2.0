@@ -40,7 +40,7 @@ const ogImageUrl = Astro.site && ogImage ? new URL(ogImage, Astro.site).toString
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   </head>
   <body class="min-h-screen bg-[var(--bg)] text-[var(--text)] antialiased">
-    <div data-site-glow class="relative isolate flex min-h-screen flex-col overflow-hidden">
+    <div data-site-glow class="relative isolate flex min-h-screen flex-col overflow-clip">
       <div class="bg-particles" aria-hidden="true">
         <span class="particle"></span>
         <span class="particle"></span>

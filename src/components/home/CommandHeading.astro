@@ -1,0 +1,77 @@
+---
+interface Props {
+  id: string;
+  label: string;
+  command: string;
+  href: string;
+  linkLabel: string;
+}
+
+const { id, label, command, href, linkLabel } = Astro.props;
+---
+
+<div class="hm-head">
+  <h2 id={id} class="hm-th">
+    <span class="sr-only">{label}</span>
+    <span class="hm-cmd" aria-hidden="true">
+      <span class="hm-pr">~ $</span>
+      <span class="hm-ty" style={`--n:${command.length}`}>{command}</span>
+    </span>
+  </h2>
+  <a class="hm-more" href={href}>{linkLabel}</a>
+</div>
+
+<style>
+  .hm-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .hm-th {
+    white-space: nowrap;
+  }
+
+  .hm-cmd {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5em;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 1.1875rem;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .hm-pr {
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .hm-more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--accent);
+    font-size: 0.875rem;
+    transition: color 150ms ease;
+  }
+
+  .hm-more:hover {
+    color: var(--text);
+  }
+
+  .hm-more:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  @media (min-width: 1024px) {
+    .hm-cmd {
+      font-size: 1.5rem;
+    }
+  }
+</style>
