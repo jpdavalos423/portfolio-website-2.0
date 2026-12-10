@@ -28,6 +28,7 @@ export const projectsCollection = defineCollection({
       .string()
       .regex(projectDatePattern, 'Expected YYYY-MM or YYYY-MM-DD date format'),
     featured: z.boolean(),
+    order: z.number().int().optional(),
     summary: z
       .string()
       .min(1)
@@ -112,7 +113,10 @@ const normalizeDate = (value: string) =>
 export const compareProjectDateDesc = (
   a: CollectionEntry<'projects'>,
   b: CollectionEntry<'projects'>,
-) => normalizeDate(b.data.date).localeCompare(normalizeDate(a.data.date));
+) =>
+  (a.data.order ?? Number.POSITIVE_INFINITY) -
+    (b.data.order ?? Number.POSITIVE_INFINITY) ||
+  normalizeDate(b.data.date).localeCompare(normalizeDate(a.data.date));
 
 export const compareExperienceStartDesc = (
   a: CollectionEntry<'experience'>,

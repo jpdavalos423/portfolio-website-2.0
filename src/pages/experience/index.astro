@@ -128,7 +128,7 @@ const schema = Astro.site
                 />
                 <span>
                   <b>{project.data.title}</b>
-                  <span class="xp-project-cta">The tool from this research →</span>
+                  <span class="xp-project-cta">The tool from this research&nbsp;→</span>
                 </span>
               </a>
             )}
@@ -250,6 +250,7 @@ const schema = Astro.site
   }
 
   .xp-role {
+    text-wrap: balance;
     font-size: 1.1875rem;
     font-weight: 600;
     letter-spacing: -0.01em;

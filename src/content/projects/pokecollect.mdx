@@ -1,10 +1,10 @@
 ---
 title: PokeCollect
-date: "2025-05"
+date: "2026-03"
 featured: false
 summary: Pokemon card collection tracker for managing cards, viewing details, and checking market prices.
 facts:
-  - "Built by a 10-person team"
+  - "Solo rebuild of a 10-person team project"
 stack:
   - JavaScript
   - Express.js
@@ -66,20 +66,18 @@ techStack:
         - name: ESLint
           description: Static linting to enforce consistency and catch common issues early.
 highlights:
-  - Built as a team project using Agile collaboration practices and shared ownership across features.
-  - Integrated the Pokemon TCG API to surface card metadata and market pricing information.
+  - Started as a 10-person class team project, then rebuilt solo with an Express and PostgreSQL backend.
+  - Integrated the TCGdex API to surface card metadata and market pricing information.
   - Implemented collection management workflows for browsing, tracking, and reviewing saved cards.
 poster: /demos/posters/pokecollect.webp
 links:
-  - label: Live Site
-    url: https://cse110-sp25-group20.github.io/cse110-sp25-group20/
   - label: GitHub Repo
-    url: https://github.com/cse110-sp25-group20/Repo-of-Truth
+    url: https://github.com/jpdavalos423/pokecollect
 ---
 
 ## Overview
 
-PokeCollect is a collaborative web app for tracking Pokémon card collections, browsing detailed card info, and checking live market values — built across a full academic quarter as a team project with real Agile process and shared engineering ownership.
+PokeCollect is a web app for tracking Pokémon card collections, browsing detailed card info, and checking live market values. It started as a 10-person team project in a class, and I later rebuilt it on my own.
 
 ## Problem
 
@@ -87,11 +85,11 @@ Card collectors typically juggle spreadsheets, multiple market sites, and image 
 
 ## What I Built
 
-A multi-feature web app with card search, collection management, and live TCG market data via the Pokémon TCG API. The project was team-owned across the full stack — built in iterative sprints with PR workflows, code reviews, and feature-branch collaboration across a 10-person team.
+A multi-feature web app with card search, collection management, and live TCG market data via the TCGdex API. In my rebuild I added an Express API with PostgreSQL storage and JWT sign-in, and moved the collection and binder from localStorage to that API.
 
 ## Technical Decisions
 
-We structured the project around sprint-based delivery to simulate real team software development. Feature ownership was distributed across the team with clear PR review expectations, which kept the codebase consistent even as multiple people contributed simultaneously. MongoDB backed the collection storage layer for flexible document-based card data.
+We structured the project around sprint-based delivery to simulate real team software development. Feature ownership was distributed across the team with clear PR review expectations, which kept the codebase consistent even as multiple people contributed simultaneously. In my rebuild, PostgreSQL stores accounts, saved cards and binder slots.
 
 ## Impact
 
@@ -99,4 +97,4 @@ PokeCollect reinforced that good software is as much about team process as indiv
 
 ## Demo
 
-Use the live site and repository links above to view the deployed project and source code.
+Use the repository link above to view the source code.
