@@ -2,6 +2,7 @@
 import { type CollectionEntry, getCollection } from 'astro:content';
 import TechStackDetails from '../../components/content/TechStackDetails.astro';
 import TechStackPills from '../../components/content/TechStackPills.astro';
+import Icon from '../../components/Icon.astro';
 import ProjectFacts from '../../components/projects/ProjectFacts.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatMonth } from '../../lib/dates';
@@ -82,7 +83,9 @@ const schema = Astro.site
             rel={isExternal(link.url) ? 'noreferrer' : undefined}
             class:list={['detail-btn', index === 0 && 'detail-btn--primary']}
           >
+            {/github/i.test(link.label) && <Icon name="github" />}
             {sentenceCaseLabel(link.label)}
+            {/live/i.test(link.label) && <Icon name="external" />}
           </a>
         ))
       }
@@ -188,6 +191,7 @@ const schema = Astro.site
   .detail-btn {
     display: inline-flex;
     align-items: center;
+    gap: 0.5rem;
     min-height: 44px;
     padding: 0 1.125rem;
     border: 1px solid var(--border-2);

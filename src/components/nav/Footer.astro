@@ -1,35 +1,33 @@
+---
+import Icon from '../Icon.astro';
+
+const links = [
+  { label: 'GitHub', href: 'https://github.com/jpdavalos423', icon: 'github', external: true },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/jpdavalos/', icon: 'linkedin', external: true },
+  { label: 'Email', href: 'mailto:davjuanpablo423@gmail.com', icon: 'mail', external: false },
+  { label: 'Resume', href: '/JP_Davalos_Resume.pdf', icon: 'file', external: false },
+] as const;
+---
+
 <footer>
-  <div class="site-shell flex w-full flex-col gap-4 px-6 py-8 text-sm text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between">
-    <p>© {new Date().getFullYear()} JP Davalos</p>
-    <ul class="flex items-center gap-4">
-      <li>
-        <a
-          href="https://github.com/jpdavalos423"
-          target="_blank"
-          rel="noreferrer"
-          class="link-underline py-0.5 transition-colors hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
-        >
-          GitHub
-        </a>
-      </li>
-      <li>
-        <a
-          href="https://www.linkedin.com/in/jpdavalos/"
-          target="_blank"
-          rel="noreferrer"
-          class="link-underline py-0.5 transition-colors hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
-        >
-          LinkedIn
-        </a>
-      </li>
-      <li>
-        <a
-          href="/JP_Davalos_Resume.pdf"
-          class="link-underline py-0.5 transition-colors hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
-        >
-          Resume
-        </a>
-      </li>
+  <div class="site-shell relative flex w-full flex-col gap-2 px-6 py-6 text-sm text-[var(--muted)] before:absolute before:inset-x-6 before:top-0 before:h-px before:bg-[var(--border-card)] sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:py-8">
+    <p class="text-xs max-sm:leading-normal sm:text-sm">© {new Date().getFullYear()} JP Davalos</p>
+    <ul class="order-first grid grid-cols-2 sm:order-none sm:flex sm:items-center sm:gap-4">
+      {
+        links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              target={link.external ? '_blank' : undefined}
+              rel={link.external ? 'noreferrer' : undefined}
+              class="flex min-h-11 items-center gap-[0.4375rem] py-0.5 transition-colors hover:text-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)] sm:inline-flex sm:min-h-6"
+            >
+              <Icon name={link.icon} />
+              <span class="link-underline">{link.label}</span>
+            </a>
+          </li>
+        ))
+      }
     </ul>
   </div>
 </footer>
