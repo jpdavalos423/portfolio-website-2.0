@@ -13,6 +13,22 @@ stack:
   - TypeScript
   - Tailwind CSS
   - Cloudflare
+techStack:
+  sections:
+    - title: Frontend
+      items:
+        - name: Next.js
+          description: App Router pages for the five site pages, plus edge API routes for the Instagram feed and its images.
+        - name: React
+          description: Components for the navbar, footer, home sections, Instagram carousel and program cards.
+        - name: TypeScript
+          description: Typed site content, such as team members and program pillars, checked with tsc.
+        - name: Tailwind CSS
+          description: Utility classes style every page and component.
+    - title: Hosting
+      items:
+        - name: Cloudflare
+          description: Hosts the live site, built with the OpenNext Cloudflare adapter.
 highlights:
   - Rebuilt the organization's old Wix site solo as five pages in Next.js and TypeScript.
   - Pulls the group's latest Instagram posts through an edge API route, with caching and a fallback when the feed is down.

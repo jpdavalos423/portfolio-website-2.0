@@ -13,6 +13,26 @@ stack:
   - Express
   - Prisma
   - PostgreSQL
+techStack:
+  sections:
+    - title: Frontend
+      items:
+        - name: Next.js
+          description: App Router pages for the network graph home page, the list view, organization profiles and the staff manage page.
+        - name: React
+          description: Components and contexts for organizations, tags and users, including the add-organization steps.
+        - name: TypeScript
+          description: Used across the frontend and backend, including the shared request helper with timeouts.
+    - title: Backend
+      items:
+        - name: Express
+          description: REST routes for organizations, relationships, tags and users, with admin checks on writes.
+        - name: Prisma
+          description: Schema and client for organizations, their relationships and tags, plus users and account requests.
+    - title: Database
+      items:
+        - name: PostgreSQL
+          description: Stores the data in a Supabase Postgres database, reached through Prisma's pg adapter.
 highlights:
   - Built the add-organization flow and tag management on the staff dashboard, from create to assign to delete.
   - Moved the frontend's organization requests into shared typed helpers with timeouts, and fixed race conditions on the profile page.

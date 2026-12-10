@@ -1,8 +1,8 @@
 ---
 title: PokeCollect
-date: "2026-03"
+date: "2025-05"
 featured: false
-summary: Pokemon card collection tracker for managing cards, viewing details, and checking market prices.
+summary: Web app for searching Pokémon cards, saving them to a collection and binder, and checking market prices.
 facts:
   - "Solo rebuild of a 10-person team project"
 stack:
@@ -67,8 +67,8 @@ techStack:
           description: Static linting to enforce consistency and catch common issues early.
 highlights:
   - Started as a 10-person class team project, then rebuilt solo with an Express and PostgreSQL backend.
-  - Integrated the TCGdex API to surface card metadata and market pricing information.
-  - Implemented collection management workflows for browsing, tracking, and reviewing saved cards.
+  - Pulls card details and market prices from the TCGdex API, and caches them to cut repeat calls.
+  - Lets users search and filter cards, save them to a collection and place them in a binder.
 poster: /demos/posters/pokecollect.webp
 links:
   - label: GitHub Repo
@@ -77,24 +77,12 @@ links:
 
 ## Overview
 
-PokeCollect is a web app for tracking Pokémon card collections, browsing detailed card info, and checking live market values. It started as a 10-person team project in a class, and I later rebuilt it on my own.
-
-## Problem
-
-Card collectors typically juggle spreadsheets, multiple market sites, and image searches just to track what they own and what it's worth. PokeCollect brings search, collection management, and pricing into one place.
+PokeCollect is a web app for tracking a Pokémon card collection, looking up card details and checking market prices. It started as a 10-person team project in a class, and I later rebuilt it on my own.
 
 ## What I Built
 
-A multi-feature web app with card search, collection management, and live TCG market data via the TCGdex API. In my rebuild I added an Express API with PostgreSQL storage and JWT sign-in, and moved the collection and binder from localStorage to that API.
+The class version kept everything in the browser with localStorage. In my rebuild I added an Express API with PostgreSQL storage and JWT sign-in, and moved the collection and binder to that API. I also switched the card data to the TCGdex API.
 
 ## Technical Decisions
 
-We structured the project around sprint-based delivery to simulate real team software development. Feature ownership was distributed across the team with clear PR review expectations, which kept the codebase consistent even as multiple people contributed simultaneously. In my rebuild, PostgreSQL stores accounts, saved cards and binder slots.
-
-## Impact
-
-PokeCollect reinforced that good software is as much about team process as individual code quality. Sprint planning, code review culture, and distributed ownership made the final product meaningfully better — and gave me a much clearer picture of how collaborative engineering actually works in practice.
-
-## Demo
-
-Use the repository link above to view the source code.
+The class team worked in sprints, with pull request reviews and CI checks for tests and linting. In my rebuild, PostgreSQL stores accounts, saved cards and binder slots. Passwords are hashed with bcrypt, and protected routes check a JWT bearer token. Card lookups from TCGdex are cached, so repeat searches don't call the API again.
