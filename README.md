@@ -94,6 +94,7 @@ Each file in `src/content/experience/*.mdx` must include:
 | `location` | `string` | Optional, shown next to the dates of a main role |
 | `logo` | `string` | Optional, file name in `src/assets/logos/` (one-colour SVG) |
 | `project` | `string` | Optional, project slug shown as a link card under the role |
+| `projectCta` | `string` | Optional, link text on that card, e.g. `The tool from this research` |
 | `type` | `industry \| research \| leadership` | Required |
 | `start` | `string` | `YYYY-MM` |
 | `end` | `string` | `YYYY-MM`, required when `present` is not `true` |

@@ -74,6 +74,7 @@ export const experienceCollection = defineCollection({
         ])
         .optional(),
       project: z.string().min(1).optional(),
+      projectCta: z.string().min(1).optional(),
       type: z.enum(['industry', 'research', 'leadership']),
       start: z
         .string()

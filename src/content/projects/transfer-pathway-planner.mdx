@@ -16,61 +16,61 @@ techStack:
     - title: Frontend
       items:
         - name: React
-          description: Core UI framework for building interactive planner flows and reusable interface components.
+          description: Components for the setup page, pathway page, results and status panel.
         - name: TypeScript
-          description: Strong typing across UI and API contracts to reduce runtime integration bugs.
+          description: Typed frontend code, checked with tsc, that shares request and response types with the API.
         - name: Vite
-          description: Fast dev server and build pipeline for frontend development.
+          description: Runs the dev server and builds the frontend.
         - name: React Router DOM
-          description: Client-side routing for planner views and navigation flows.
+          description: Routes between the setup page and the pathway page.
     - title: Frontend Testing
       items:
         - name: Vitest
-          description: Unit test runner for frontend logic and component behavior.
+          description: Runs the frontend tests, such as the error boundary and pathway page tests.
         - name: Testing Library (React)
-          description: User-centric component tests for real interaction flows.
+          description: Renders components in the frontend tests.
         - name: jsdom
-          description: DOM emulation layer for browser-like frontend tests in Node.
+          description: Browser-like environment for the Vitest tests.
     - title: API Server
       items:
         - name: Python stdlib HTTP server
-          description: Runtime API server built on ThreadingHTTPServer and BaseHTTPRequestHandler with no web framework dependency.
+          description: Serves the API with Python's ThreadingHTTPServer.
         - name: REST endpoints
-          description: Exposes pathway generation, metadata, health, and metrics routes used by the frontend.
+          description: '/v1 routes for generating pathways, metadata, health and metrics.'
         - name: CORS and request IDs
-          description: Custom CORS handling and per-request UUID tracking for cross-origin reliability and debugging.
+          description: Allows listed origins and tags each request with a UUID.
         - name: In-process APIMetrics
-          description: Lightweight runtime metrics collection for observability and reliability checks.
+          description: Counts requests, errors and latency in memory, served at /v1/metrics.
     - title: Backend Planner Core
       items:
         - name: Python core modules
-          description: Planner logic implemented in stdlib-focused Python for deterministic execution.
+          description: Planner, data and type modules that use only the standard library.
         - name: planner_core package
-          description: Contains pathway planning, sorting utilities, and stub planner implementations.
+          description: Builds pathways from the runtime data and sorts the response.
         - name: data_adapter package
-          description: Loads and normalizes source datasets for planner execution.
+          description: Parses and checks the CSVs and builds the planner's runtime dataset.
         - name: shared_types package
-          description: Shared cross-language type contract consumed by Python and TypeScript via path aliases.
+          description: Request and response types in Python and TypeScript, imported by the frontend through a path alias.
     - title: Data Pipeline & Scraping
       items:
         - name: Python scraping scripts
-          description: Collects transfer agreement data from source systems for planner inputs.
+          description: Selenium and the ASSIST API collect articulation agreements for each community college.
         - name: CSV to JSON pipeline
-          description: Converts raw district and course datasets into planner-ready JSON artifacts.
+          description: csv_to_json.py turns the filtered CSVs into articulated course JSON files.
         - name: Validation and parity scripts
-          description: Includes golden bootstrap, parity gates, performance benchmarks, and reliability checks.
+          description: Scripts for golden scenarios, parity gates, performance and reliability checks.
     - title: Tooling & Testing
       items:
         - name: Ruff
-          description: Linting and import sorting with a py310 target and consistent style enforcement.
+          description: Lints the Python code and sorts imports.
         - name: mypy
-          description: Static type checking for Python correctness and contract safety.
+          description: Type checks the Python code.
         - name: Python test suites
-          description: Coverage across API, planner core, data adapter, golden/parity, and performance scenarios.
+          description: unittest suites for the API, planner, data adapter, golden scenarios and performance.
         - name: Node test runner
-          description: Additional API-client error mapping coverage alongside frontend Vitest suites.
+          description: Tests the frontend API client's error mapping.
         - name: FastAPI + Uvicorn (optional)
-          description: Migration/variant runtime option kept outside the default stdlib server path.
+          description: A FastAPI version of the API in apps/backend, tested for parity with the default server.
 highlights:
   - Built a React and TypeScript app on a Python API that turns transfer agreement data into term-by-term plans.
   - Wrote scheduling logic that checks prerequisites and orders courses term by term.

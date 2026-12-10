@@ -16,45 +16,45 @@ techStack:
     - title: Frontend
       items:
         - name: React
-          description: Functional component UI with hooks for stateful now-playing display updates.
+          description: The NowPlaying component keeps the track, artist, album and cover in state.
         - name: Create React App (react-scripts)
-          description: Development server and build tooling for the client application.
+          description: Runs the dev server and builds the client.
         - name: JSX
-          description: Component-based rendering syntax for display and playback controls.
+          description: Markup for the cover, track details and playback buttons.
         - name: Plain CSS
-          description: Custom styling via reset and app-specific stylesheets for clear always-on readability.
+          description: A reset and one stylesheet for the dark display card.
         - name: Testing Library + Jest
-          description: UI testing utilities for frontend behavior verification.
+          description: Come with Create React App, but the client has no tests yet.
     - title: Backend
       items:
         - name: Node.js
-          description: Server runtime for Spotify integration and API handling.
+          description: Runs the Express server on port 3050.
         - name: Express
-          description: REST API server exposing playback and metadata endpoints.
+          description: Routes for login, the OAuth callback, the current track, and play and pause.
         - name: Spotify Web API Node
-          description: Authenticated SDK client for current track retrieval and playback actions.
+          description: Client that reads the current track and starts or pauses playback.
         - name: dotenv
-          description: Environment-based credential and configuration management.
+          description: Loads the Spotify client ID, secret and redirect URL from .env.
         - name: nodemon
-          description: Development-time server auto-restart for faster iteration.
+          description: Restarts the server on file changes during development.
     - title: API Integration
       items:
         - name: Spotify OAuth flow
-          description: Authorization flow for obtaining and refreshing tokens.
+          description: Logs in with the authorization code flow and refreshes the access token on a timer.
         - name: Current track endpoints
-          description: Fetches song, artist, album, and artwork metadata for display.
+          description: Return the song, artist, album and cover art.
         - name: Playback control endpoints
-          description: Supports actions like play and pause through backend API routes.
+          description: '/play and /pause routes that start and pause playback.'
     - title: Architecture
       items:
         - name: Client-server separation
-          description: Frontend and backend are isolated with proxy-based communication.
+          description: The client calls the server through the Create React App proxy.
         - name: RESTful route design
-          description: Clear endpoint structure for track metadata, artist info, and playback actions.
+          description: One GET route per field, such as /current-track and /current-artist.
         - name: Polling update loop
-          description: Frontend polls every 3 seconds for near real-time display updates.
+          description: The client asks the server for new track data every 3 seconds.
         - name: Environment-based configuration
-          description: Runtime secrets and API credentials loaded from .env configuration.
+          description: Spotify credentials are read from environment variables.
 highlights:
   - Shows the current song, artist, album and cover art from the Spotify Web API, updated every 3 seconds.
   - Signs in with Spotify once, then refreshes the access token on a timer so the screen keeps working.

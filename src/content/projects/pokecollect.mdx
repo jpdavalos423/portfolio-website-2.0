@@ -16,55 +16,55 @@ techStack:
     - title: Frontend
       items:
         - name: HTML
-          description: Semantic page structure with reusable custom elements for project-specific UI blocks.
+          description: Page markup in source/index.html, with custom elements for the binder and collection.
         - name: CSS
-          description: Plain CSS split into base and dark-mode stylesheets for predictable styling control.
+          description: Two plain stylesheets, style.css and darkMode.css, for the light and dark themes.
         - name: JavaScript (ES Modules)
-          description: Vanilla JavaScript modules power client logic without framework overhead.
+          description: Browser modules for the stores, controllers, card modals and API client.
         - name: Web Components
-          description: Custom elements like binder and collection views keep UI features encapsulated.
+          description: Defines the pokemon-binder and pokemon-collection custom elements.
     - title: Backend
       items:
         - name: Node.js
-          description: Runtime for API services, auth flows, and server-side integration logic.
+          description: Runs the API server in server/app.js.
         - name: Express.js
-          description: REST API routing layer for card, user, and collection endpoints.
+          description: Routes for auth, card search, the collection and the binder under /api/v1.
         - name: CORS middleware
-          description: Controlled cross-origin requests between frontend and API environments.
+          description: Allows API requests only from localhost origins.
     - title: Database
       items:
         - name: PostgreSQL
-          description: Primary persistence layer for accounts, saved cards, and collection data.
+          description: Stores users, saved cards, binder slots and cached card data.
         - name: pg driver
-          description: Direct database access from Node services with explicit query control.
+          description: A shared connection pool runs the API's SQL queries.
         - name: pgcrypto UUIDs
-          description: Database-level UUID generation for stable identifiers across tables.
+          description: gen_random_uuid() creates the IDs for users, saved cards and saved filters.
         - name: SQL migration scripts
-          description: Versioned schema changes managed through project-owned SQL migrations.
+          description: Numbered SQL files that the server applies at startup.
     - title: Authentication & Security
       items:
         - name: JWT (Bearer tokens)
-          description: Stateless authentication for protected API requests.
+          description: Signs a token at login and checks the Bearer header on protected routes.
         - name: bcryptjs
-          description: Password hashing before storage to protect user credentials.
+          description: Hashes passwords at sign-up and checks them at login.
     - title: External APIs
       items:
         - name: TCGdex API
-          description: Source of Pokemon card metadata and pricing context used by search flows.
+          description: Source of card data, sets and prices for search.
         - name: Card caching service
-          description: Local cache layer reduces repeated external API calls and speeds response times.
+          description: Keeps TCGdex cards in a cards_cache table and refreshes stale entries.
     - title: Testing & Tooling
       items:
         - name: Jest
-          description: Core framework for unit and end-to-end test execution.
+          description: Runs the unit tests and the end-to-end tests, each with its own config.
         - name: Puppeteer
-          description: Browser automation for user-flow coverage in end-to-end scenarios.
+          description: Drives a browser through the end-to-end tests against the dev site.
         - name: jsdom
-          description: DOM-like test environment for frontend unit tests without a real browser.
+          description: Test environment for the unit tests.
         - name: Babel
-          description: Test-time transpilation support for modern JavaScript syntax.
+          description: Installed for Jest, but the repo has no Babel config.
         - name: ESLint
-          description: Static linting to enforce consistency and catch common issues early.
+          description: Lints the code in a GitHub Actions workflow.
 highlights:
   - Started as a 10-person class team project, then rebuilt solo with an Express and PostgreSQL backend.
   - Pulls card details and market prices from the TCGdex API, and caches them to cut repeat calls.

@@ -17,43 +17,43 @@ techStack:
     - title: Frontend
       items:
         - name: Next.js (App Router)
-          description: React framework configured for static export builds.
+          description: Builds the app as a static export.
         - name: React
-          description: Core UI runtime for interactive graph exploration and panel state.
+          description: The main page keeps the dataset, profile and target company in state.
         - name: Tailwind CSS
-          description: Utility-first styling with dark-mode support.
+          description: Utility classes style the dark UI.
         - name: React Flow
-          description: Interactive graph visualization for rendering referral paths.
+          description: Draws the network graph and highlights the chosen paths.
         - name: TypeScript
-          description: Strict typing across app logic, graph models, and UI contracts.
+          description: Strict mode types for the graph, scoring and UI code.
     - title: Graph & Data
       items:
         - name: Client-side BFS + Dijkstra
-          description: Computes shortest-hop and minimum social-friction paths fully in-browser with no server or database.
+          description: BFS finds the fewest-hop path and Dijkstra the lowest-cost path, both in the browser.
         - name: Zod
-          description: Runtime schema validation for network data integrity.
+          description: Not used yet. A tsx script validates the dataset instead.
         - name: Deterministic synthetic dataset
-          description: Seeded generation (20260227) stored at public/data/network.json for reproducible behavior.
+          description: A seeded script writes public/data/network.json, so every build has the same network.
     - title: Quality & Testing
       items:
         - name: Vitest
-          description: Unit and integration testing for graph logic and app behavior.
+          description: Unit and integration tests for BFS, Dijkstra, scoring, ranking and the engine.
         - name: Playwright
-          description: End-to-end browser testing (Chromium) for key user flows.
+          description: End-to-end tests in Chromium, with a tagged smoke test.
         - name: Testing Library
-          description: React component testing utilities focused on user interactions.
+          description: Adds jest-dom matchers to Vitest, but no component tests use it yet.
         - name: ESLint
-          description: Linting and code quality enforcement.
+          description: Lints the app with Next's ESLint config.
     - title: Tooling & Delivery
       items:
         - name: pnpm
-          description: Package manager for installs, scripts, and lockfile consistency.
+          description: Installs packages and runs the scripts.
         - name: tsx
-          description: Direct TypeScript script execution for dataset generation and validation.
+          description: Runs the dataset generate and validate scripts.
         - name: Cloudflare Pages
-          description: Static deployment target from the out/ directory produced by next build.
+          description: Hosts the static out/ folder from next build.
         - name: GitHub Actions
-          description: Runs quality checks plus smoke and full end-to-end suites on PRs, main pushes, and nightly schedules.
+          description: Runs checks and smoke tests on PRs and main pushes, and the full end-to-end suite on main and nightly.
 highlights:
   - Runs BFS and Dijkstra entirely client-side to find shortest-hop and minimum-friction paths in real time.
   - Visualizes computed routes as an interactive React Flow graph with path, profile, and ranking panels.
