@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const command = 'cd page';
+
+const routes = [
+  { label: 'home', url: '/', path: '/' },
+  { label: 'experience', url: '/experience', path: '/experience' },
+  { label: 'projects', url: '/projects', path: '/projects' },
+];
+
+const focus = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]';
+---
+
+<BaseLayout title="Page not found | JP Davalos" description="This page doesn't exist." noindex>
+  <section aria-labelledby="not-found-heading">
+    <div class="term overflow-hidden rounded-2xl border border-white/15 bg-[#0d1017] font-mono text-sm leading-[1.7] lg:text-base">
+      <div class="flex gap-[7px] border-b border-[var(--border)] px-3.5 py-3" aria-hidden="true">
+        <i class="size-2.5 rounded-full bg-[#3a4252]"></i>
+        <i class="size-2.5 rounded-full bg-[#3a4252]"></i>
+        <i class="size-2.5 rounded-full bg-[#3a4252]"></i>
+      </div>
+
+      <div class="grid gap-0.5 px-[18px] pt-[18px] pb-[22px] lg:px-9 lg:pt-[30px] lg:pb-[34px]">
+        <p class="whitespace-nowrap" aria-hidden="true">
+          <span class="text-[var(--muted)]">~ $ </span><span class="cw" style={`--n:${command.length}`}
+            ><span class="cmd">{command}</span><span class="caret"></span></span
+          >
+        </p>
+        <p class="err whitespace-nowrap text-[var(--muted)]" aria-hidden="true">cd: no such page</p>
+
+        <h1
+          id="not-found-heading"
+          class="name mt-1.5 mb-2.5 font-sans text-3xl font-semibold leading-[1.1] tracking-tight text-balance lg:mt-2.5 lg:mb-[18px] lg:text-[3.5rem]"
+        >
+          Page not found<span class="text-[var(--accent)]">.</span>
+        </h1>
+
+        <p class="rise text-[var(--muted)]">This page doesn&apos;t exist or has moved.</p>
+
+        <ul class="rise mt-1.5 whitespace-nowrap border-t border-[var(--border-2)]">
+          {routes.map((route) => (
+            <li class="border-b border-[var(--border-2)]">
+              <a
+                href={route.url}
+                class={`grid min-h-[52px] grid-cols-[11ch_1fr_auto] items-center gap-3 lg:min-h-[60px] lg:grid-cols-[140px_1fr_auto] ${focus}`}
+              >
+                <span class="text-[var(--muted)]">{route.label}</span>
+                <span>{route.path}</span>
+                <span class="text-[var(--accent)]" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <p class="prompt-end mt-3.5 whitespace-nowrap text-[var(--muted)]" aria-hidden="true">
+          ~ $ <span class="cur"></span>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* The error prints once the command finishes typing. */
+  @media (prefers-reduced-motion: no-preference) {
+    .err {
+      animation: rise 0s 0.6s both;
+    }
+  }
+</style>

@@ -10,6 +10,7 @@ interface Props {
   ogImage?: string;
   canonicalPath?: string;
   schema?: Record<string, unknown> | Array<Record<string, unknown>>;
+  noindex?: boolean;
 }
 
 const {
@@ -18,9 +19,10 @@ const {
   ogImage,
   canonicalPath = Astro.url.pathname,
   schema,
+  noindex = false,
 } = Astro.props;
 
-const canonical = Astro.site ? new URL(canonicalPath, Astro.site).toString() : undefined;
+const canonical = Astro.site && !noindex ? new URL(canonicalPath, Astro.site).toString() : undefined;
 const ogImageUrl = Astro.site && ogImage ? new URL(ogImage, Astro.site).toString() : ogImage;
 ---
 
@@ -33,6 +35,7 @@ const ogImageUrl = Astro.site && ogImage ? new URL(ogImage, Astro.site).toString
       canonical={canonical}
       schema={schema}
     />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
