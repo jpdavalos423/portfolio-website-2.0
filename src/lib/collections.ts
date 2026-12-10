@@ -35,6 +35,7 @@ export const projectsCollection = defineCollection({
         (value) => !value.includes('\n'),
         'summary must be a single line',
       ),
+    facts: z.array(z.string().min(1)).min(1).max(3).optional(),
     stack: z.array(z.string().min(1)).min(1),
     techStack: z
       .object({

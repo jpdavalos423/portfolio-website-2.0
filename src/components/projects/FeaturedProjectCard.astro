@@ -1,0 +1,160 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatMonth } from '../../lib/dates';
+import { getPosterImageAttrs } from '../../lib/posterImages';
+import { getProjectPosterStyle } from '../../lib/projectPoster';
+import TechStackPills from '../content/TechStackPills.astro';
+import ProjectActions from './ProjectActions.astro';
+import ProjectFacts from './ProjectFacts.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  eager?: boolean;
+}
+
+const { project, eager = false } = Astro.props;
+const href = `/projects/${project.slug}`;
+const posterAttrs = getPosterImageAttrs(project.data.poster);
+---
+
+<article class="feat-card">
+  <a class="poster-frame feat-poster" href={href} tabindex="-1" aria-hidden="true">
+    <div class="feat-img">
+      <img
+        src={project.data.poster}
+        srcset={posterAttrs.srcSet}
+        sizes="(min-width: 1024px) 30rem, (min-width: 760px) 52vw, 100vw"
+        alt=""
+        width={posterAttrs.width}
+        height={posterAttrs.height}
+        loading={eager ? undefined : 'lazy'}
+        fetchpriority={eager ? 'high' : undefined}
+        decoding="async"
+        style={getProjectPosterStyle(project.slug)}
+      />
+    </div>
+  </a>
+
+  <div class="feat-text">
+    <div class="feat-title-row">
+      <h2 class="feat-title"><a class="feat-title-link" href={href}>{project.data.title}</a></h2>
+      <span class="feat-date">{formatMonth(project.data.date)}</span>
+    </div>
+    <ProjectFacts facts={project.data.facts} />
+    <p class="feat-summary">{project.data.summary}</p>
+    <div class="feat-pills">
+      <TechStackPills items={project.data.stack} />
+    </div>
+    <ProjectActions href={href} title={project.data.title} links={project.data.links} />
+  </div>
+</article>
+
+<style>
+  .feat-card {
+    display: grid;
+    gap: 1rem;
+    padding: 0.875rem;
+    border: 1px solid var(--border-card);
+    border-radius: 1.125rem;
+    background: var(--surface);
+    transition: border-color 150ms ease;
+  }
+
+  .feat-card:hover,
+  .feat-card:focus-within {
+    border-color: rgb(255 255 255 / 0.2);
+  }
+
+  .feat-poster {
+    display: block;
+  }
+
+  .feat-img {
+    overflow: hidden;
+    border-radius: 0.5rem;
+    background: rgb(0 0 0 / 0.3);
+  }
+
+  .feat-img img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .feat-text {
+    min-width: 0;
+    padding: 0 0.25rem 0.25rem;
+  }
+
+  .feat-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.75rem;
+    row-gap: 0.125rem;
+  }
+
+  .feat-title {
+    margin: 0;
+    font-size: 1.375rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+
+  .feat-title-link {
+    display: inline-block;
+    padding-block: 0.5rem;
+    margin-block: -0.5rem;
+    transition: color 150ms ease;
+  }
+
+  .feat-title-link:hover {
+    color: var(--accent);
+  }
+
+  .feat-title-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .feat-date {
+    color: var(--muted);
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  .feat-summary {
+    margin: 0.625rem 0 0;
+    color: var(--text-soft);
+    text-wrap: pretty;
+  }
+
+  .feat-pills {
+    margin-top: 0.875rem;
+  }
+
+  @media (min-width: 47.5rem) {
+    .feat-card {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 1.75rem;
+      padding: 1.125rem;
+    }
+
+    .feat-card:nth-child(even) .feat-poster {
+      order: 2;
+    }
+
+    .feat-text {
+      padding: 0.5rem;
+    }
+
+    .feat-title {
+      font-size: 1.625rem;
+    }
+  }
+</style>

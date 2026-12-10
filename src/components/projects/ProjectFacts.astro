@@ -1,0 +1,41 @@
+---
+interface Props {
+  facts?: string[];
+}
+
+const { facts = [] } = Astro.props;
+---
+
+{
+  facts.length > 0 && (
+    <p class="project-facts">
+      {facts.map((fact, index) => (
+        <>
+          {index > 0 && (
+            <>
+              <span class="project-facts-sep" aria-hidden="true">
+                {' · '}
+              </span>
+              <span class="sr-only">, </span>
+            </>
+          )}
+          <span>{fact}</span>
+        </>
+      ))}
+    </p>
+  )
+}
+
+<style>
+  .project-facts {
+    margin: 0.375rem 0 0;
+    color: var(--accent);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  .project-facts-sep {
+    color: var(--muted);
+  }
+</style>

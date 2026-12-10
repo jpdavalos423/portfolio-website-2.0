@@ -1,0 +1,200 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatMonth } from '../../lib/dates';
+import { getPosterImageAttrs } from '../../lib/posterImages';
+import { getProjectPosterStyle } from '../../lib/projectPoster';
+import ProjectActions from './ProjectActions.astro';
+import ProjectFacts from './ProjectFacts.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const href = `/projects/${project.slug}`;
+const posterAttrs = getPosterImageAttrs(project.data.poster);
+---
+
+<article class="more-card">
+  <a class="poster-frame more-poster" href={href} tabindex="-1" aria-hidden="true">
+    <div class="more-img">
+      <img
+        src={project.data.poster}
+        srcset={posterAttrs.srcSet}
+        sizes="(min-width: 1024px) 18rem, (min-width: 760px) 30vw, 8rem"
+        alt=""
+        width={posterAttrs.width}
+        height={posterAttrs.height}
+        loading="lazy"
+        decoding="async"
+        style={getProjectPosterStyle(project.slug)}
+      />
+    </div>
+  </a>
+
+  <div class="more-text">
+    <div class="more-title-row">
+      <h3 class="more-title"><a class="more-title-link" href={href}>{project.data.title}</a></h3>
+      <span class="more-date">{formatMonth(project.data.date)}</span>
+    </div>
+    <ProjectFacts facts={project.data.facts} />
+    <p class="more-summary">{project.data.summary}</p>
+    <ProjectActions href={href} title={project.data.title} links={project.data.links} />
+  </div>
+</article>
+
+<style>
+  /* Phones: a small poster on the left of the title and fact line. The text
+     wrapper drops out of the box tree so its children sit on the card grid. */
+  .more-card {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    column-gap: 0.875rem;
+    align-items: start;
+    padding: 0.75rem;
+    border: 1px solid var(--border-card);
+    border-radius: 1rem;
+    background: var(--surface);
+    transition: border-color 150ms ease;
+  }
+
+  .more-card:hover,
+  .more-card:focus-within {
+    border-color: rgb(255 255 255 / 0.2);
+  }
+
+  .more-poster {
+    display: block;
+    grid-row: 1 / span 2;
+    padding: 0.875rem 0.3125rem 0.3125rem;
+    border-radius: 0.625rem;
+  }
+
+  .more-poster::before {
+    top: 0.375rem;
+    left: 0.4375rem;
+    width: 5px;
+    height: 5px;
+    box-shadow:
+      9px 0 0 #3a4252,
+      18px 0 0 #3a4252;
+  }
+
+  .more-img {
+    overflow: hidden;
+    border-radius: 0.375rem;
+    background: rgb(0 0 0 / 0.3);
+  }
+
+  .more-img img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .more-text {
+    display: contents;
+  }
+
+  .more-title-row,
+  .more-text > :global(.project-facts) {
+    grid-column: 2;
+    min-width: 0;
+  }
+
+  .more-summary,
+  .more-text > :global(.project-actions) {
+    grid-column: 1 / -1;
+  }
+
+  .more-card .more-text > :global(.project-actions) {
+    column-gap: 1rem;
+  }
+
+  .more-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.75rem;
+    row-gap: 0.125rem;
+  }
+
+  .more-title {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+
+  .more-title-link {
+    display: inline-block;
+    padding-block: calc((44px - 1.25em) / 2);
+    margin-block: calc((1.25em - 44px) / 2);
+    transition: color 150ms ease;
+  }
+
+  .more-title-link:hover {
+    color: var(--accent);
+  }
+
+  .more-title-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .more-date {
+    color: var(--muted);
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  .more-summary {
+    margin: 0.625rem 0 0;
+    color: var(--text-soft);
+    font-size: 0.9375rem;
+    text-wrap: pretty;
+  }
+
+  /* Desktop: a poster card, three across. */
+  @media (min-width: 47.5rem) {
+    .more-card {
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      row-gap: 0.875rem;
+      border-radius: 1.125rem;
+    }
+
+    .more-poster {
+      grid-row: auto;
+      padding: 1.625rem 0.625rem 0.625rem;
+      border-radius: 0.75rem;
+    }
+
+    .more-poster::before {
+      top: 0.625rem;
+      left: 0.75rem;
+      width: 8px;
+      height: 8px;
+      box-shadow:
+        14px 0 0 #3a4252,
+        28px 0 0 #3a4252;
+    }
+
+    .more-img {
+      border-radius: 0.5rem;
+    }
+
+    .more-text {
+      display: block;
+      padding: 0 0.25rem;
+    }
+
+    .more-title {
+      font-size: 1.1875rem;
+    }
+  }
+</style>

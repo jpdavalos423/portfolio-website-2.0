@@ -1,10 +1,12 @@
 ---
 import { type CollectionEntry, getCollection } from 'astro:content';
-import LinkRow from '../../components/content/LinkRow.astro';
 import TechStackDetails from '../../components/content/TechStackDetails.astro';
 import TechStackPills from '../../components/content/TechStackPills.astro';
+import ProjectFacts from '../../components/projects/ProjectFacts.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatMonth } from '../../lib/dates';
+import { getPosterImageAttrs } from '../../lib/posterImages';
+import { sentenceCaseLabel } from '../../lib/projectPoster';
 import { createBreadcrumbSchema, createProjectSchema } from '../../lib/seo';
 
 interface Props {
@@ -41,6 +43,9 @@ const posterStyle =
         .join(' ')
     : undefined;
 
+const posterAttrs = getPosterImageAttrs(project.data.poster);
+const isExternal = (url: string) => /^https?:\/\//.test(url);
+
 const pageTitle = `${project.data.title} | Projects | JP Davalos`;
 const pageDescription = project.data.summary;
 const schema = Astro.site
@@ -56,61 +61,180 @@ const schema = Astro.site
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription} schema={schema}>
-  <div class="space-y-8">
-    <a
-      href="/projects"
-      class="inline-flex items-center gap-2 py-0.5 text-sm text-[var(--muted)] transition-colors hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]"
-    >
-      <span aria-hidden="true">←</span>
-      <span>Back to Projects</span>
-    </a>
+  <a href="/projects" class="detail-back">
+    <span aria-hidden="true">←</span>
+    <span>All projects</span>
+  </a>
 
-    <header class="space-y-5 rounded-[1.125rem] border border-[var(--border-card)] bg-[var(--surface)] p-5 sm:p-6">
-      <div class="space-y-2">
-        <p class="text-sm text-[var(--muted)]">{formatMonth(project.data.date)}</p>
-        <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">
-          {project.data.title}
-        </h1>
-        <p class="text-base leading-7 text-[var(--muted)]">{project.data.summary}</p>
-      </div>
-
-      <LinkRow links={project.data.links} />
-      <TechStackPills items={project.data.stack} />
-
-      <div class="poster-frame">
-        <figure class="overflow-hidden rounded-xl bg-black/30">
-          <img
-            src={project.data.poster}
-            alt={`${project.data.title} poster`}
-            loading="lazy"
-            decoding="async"
-            style={posterStyle}
-            class="aspect-[16/10] w-full object-cover"
-          />
-        </figure>
-      </div>
-    </header>
-
-    <div class:list={['project-detail-layout', hasTechStack && 'project-detail-layout--with-tech-stack']}>
-      <article class="project-detail-body">
-        <Content />
-      </article>
-
+  <header class="detail-head">
+    <div class="detail-title-row">
+      <h1 class="text-5xl font-semibold tracking-tight sm:text-6xl">{project.data.title}</h1>
+      <span class="detail-date">{formatMonth(project.data.date)}</span>
+    </div>
+    <p class="detail-summary">{project.data.summary}</p>
+    <ProjectFacts facts={project.data.facts} />
+    <div class="detail-actions">
       {
-        hasTechStack && (
-          <aside class="project-tech-stack" aria-label={`${project.data.title} tech stack`}>
-            <TechStackDetails sections={techStackSections} />
-          </aside>
-        )
+        project.data.links.map((link, index) => (
+          <a
+            href={link.url}
+            target={isExternal(link.url) ? '_blank' : undefined}
+            rel={isExternal(link.url) ? 'noreferrer' : undefined}
+            class:list={['detail-btn', index === 0 && 'detail-btn--primary']}
+          >
+            {sentenceCaseLabel(link.label)}
+          </a>
+        ))
       }
     </div>
+    <TechStackPills items={project.data.stack} />
+  </header>
+
+  <div class="poster-frame detail-poster">
+    <figure class="overflow-hidden rounded-xl bg-black/30">
+      <img
+        src={project.data.poster}
+        srcset={posterAttrs.srcSet}
+        sizes="(min-width: 1024px) 60rem, 100vw"
+        alt={`${project.data.title} poster`}
+        width={posterAttrs.width}
+        height={posterAttrs.height}
+        fetchpriority="high"
+        decoding="async"
+        style={posterStyle}
+        class="aspect-[16/10] h-auto w-full object-cover"
+      />
+    </figure>
+  </div>
+
+  <div class:list={['project-detail-layout', hasTechStack && 'project-detail-layout--with-tech-stack']}>
+    <article class="project-detail-body">
+      {
+        project.data.highlights.length > 0 && (
+          <section>
+            <h2>What it does</h2>
+            <ul class="dot-list detail-highlights">
+              {project.data.highlights.map((highlight) => (
+                <li>{highlight}</li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+      <Content />
+    </article>
+
+    {
+      hasTechStack && (
+        <aside class="project-tech-stack" aria-label={`${project.data.title} tech stack`}>
+          <TechStackDetails sections={techStackSections} />
+        </aside>
+      )
+    }
   </div>
 </BaseLayout>
 
 <style>
+  .detail-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    margin-bottom: 0.75rem;
+    color: var(--text-soft);
+    font-size: 0.9375rem;
+    transition: color 150ms ease;
+  }
+
+  .detail-back:hover {
+    color: var(--text);
+  }
+
+  .detail-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 1rem;
+    row-gap: 0.25rem;
+    margin-bottom: 0.625rem;
+  }
+
+  .detail-date {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    white-space: nowrap;
+  }
+
+  .detail-summary {
+    max-width: 46rem;
+    margin: 0;
+    color: var(--text-soft);
+    font-size: 1.125rem;
+    text-wrap: pretty;
+  }
+
+  .detail-head :global(.project-facts) {
+    margin-top: 0.625rem;
+    font-size: 0.875rem;
+  }
+
+  .detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.125rem 0 0.875rem;
+  }
+
+  .detail-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1.125rem;
+    border: 1px solid var(--border-2);
+    border-radius: 9999px;
+    color: var(--text);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease;
+  }
+
+  .detail-btn:hover {
+    border-color: rgb(255 255 255 / 0.3);
+  }
+
+  .detail-btn--primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #000;
+  }
+
+  .detail-btn--primary:hover {
+    border-color: #8ccaff;
+    background: #8ccaff;
+  }
+
+  .detail-back:focus-visible,
+  .detail-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 9999px;
+  }
+
+  .detail-poster {
+    margin-top: 1.75rem;
+  }
+
   .project-detail-layout {
     display: grid;
     gap: 2rem;
+    margin-top: 0.5rem;
+  }
+
+  .project-detail-body .detail-highlights {
+    margin: 0 0 1rem;
+    padding: 0;
   }
 
   .project-tech-stack {
