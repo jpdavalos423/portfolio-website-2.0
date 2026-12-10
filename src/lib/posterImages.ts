@@ -4,6 +4,8 @@ const POSTER_DIMENSIONS: Record<string, { width: number; height: number }> = {
   '/demos/posters/portfolio-website-v1.webp': { width: 2870, height: 1338 },
   '/demos/posters/path-layer.webp': { width: 2880, height: 2332 },
   '/demos/posters/transfer-pathway-planner.webp': { width: 1600, height: 1000 },
+  '/demos/posters/ivshi.webp': { width: 1600, height: 1000 },
+  '/demos/posters/david-brower-center.webp': { width: 1600, height: 1000 },
 };
 
 const FALLBACK_SIZE = { width: 1280, height: 720 };

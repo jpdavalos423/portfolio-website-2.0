@@ -1,0 +1,36 @@
+---
+title: David Brower Center
+date: "2026-06"
+featured: true
+summary: Database for the David Brower Center that tracks nonprofits and maps the relationships between them.
+facts:
+  - "Triton SE team project"
+  - "Nonprofit network graph"
+stack:
+  - Next.js
+  - React
+  - TypeScript
+  - Express
+  - Prisma
+  - PostgreSQL
+highlights:
+  - Built the add-organization flow and tag management on the staff dashboard, from create to assign to delete.
+  - Moved the frontend's organization requests into shared typed helpers with timeouts, and fixed race conditions on the profile page.
+  - Built the list view and the relationship card that shows each nonprofit's related organizations.
+poster: /demos/posters/david-brower-center.webp
+links:
+  - label: GitHub Repo
+    url: https://github.com/TritonSE/David-Brower-Center
+---
+
+## Overview
+
+A database for the David Brower Center that stores nonprofit organizations, their tags and the relationships between them. Staff can browse organizations as a list or as a network graph.
+
+## What I Built
+
+I was a developer on the Triton Software Engineering team that built it. I worked mostly on the frontend: the list view, the relationship card on each organization's profile, the flow for adding a new organization and the tag tools on the staff dashboard.
+
+## Technical Decisions
+
+I moved the frontend's organization requests into shared, typed request helpers with timeouts. Later I fixed races where a slow response for one organization could overwrite the profile of another. The backend is Express and Prisma on Supabase Postgres.

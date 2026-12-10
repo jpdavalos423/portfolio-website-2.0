@@ -1,0 +1,37 @@
+---
+title: Imperial Valley Student Health Initiative
+date: "2026-03"
+featured: true
+summary: Website for a student health organization in Imperial Valley, covering its programs, team and ways to get involved.
+facts:
+  - "Solo build"
+  - "Full site redesign"
+stack:
+  - Next.js
+  - React
+  - TypeScript
+  - Tailwind CSS
+  - Cloudflare
+highlights:
+  - Rebuilt the organization's old Wix site solo as five pages in Next.js and TypeScript.
+  - Pulls the group's latest Instagram posts through an edge API route, with caching and a fallback when the feed is down.
+  - Deployed on Cloudflare with SEO metadata, a sitemap and Google Analytics tracking on button clicks.
+poster: /demos/posters/ivshi.webp
+links:
+  - label: Live Site
+    url: https://ivshi.org/
+  - label: GitHub Repo
+    url: https://github.com/jpdavalos423/ivshi-redesign
+---
+
+## Overview
+
+IVSHI is a student health organization in Imperial Valley. Its site lists the group's programs and team, and shows students how to get involved.
+
+## What I Built
+
+I rebuilt the site solo to replace the organization's old Wix site. It has five pages: home, about, programs, team and get involved.
+
+## Technical Decisions
+
+The home page shows the group's latest Instagram posts. An edge API route fetches them, caches them for 15 minutes and serves a set of curated posts if the live feed fails. Images go through a second edge route. The site runs on Cloudflare, with Open Graph metadata, a sitemap and GA4 events on its main buttons.
